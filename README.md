@@ -64,8 +64,56 @@ Fiber length	5–20 m
 <img width="561" height="461" alt="image" src="https://github.com/user-attachments/assets/0f298da2-0dc1-43fd-bab6-0641a5210748" />
 
 ## Python Code
+```py
 
+import numpy as np
+import matplotlib.pyplot as plt
+
+h, c, lam, n_sp, B, Pin = 6.626e-34, 3e8, 1550e-9, 1.2, 50e9, 1e-6
+nu = c / lam
+
+pump = np.linspace(0.01, 0.2, 50)
+G = 1 + 50 * (pump / (pump + 0.05))
+G_dB = 10 * np.log10(G)
+
+wavelength = np.linspace(1525, 1565, 100)
+G_spec = 30 * np.exp(-((wavelength - 1535)/10)**2)
+
+F = 2 * n_sp * (G - 1) / G
+NF_dB = 10 * np.log10(F)
+P_ASE = 2 * n_sp * (G - 1) * h * nu * B
+
+plt.figure()
+plt.plot(pump, G_dB)
+plt.xlabel("Pump Power (W)")
+plt.ylabel("Gain (dB)")
+plt.title("Gain vs Pump Power")
+plt.grid()
+
+plt.figure()
+plt.plot(wavelength, G_spec)
+plt.xlabel("Wavelength (nm)")
+plt.ylabel("Gain (dB)")
+plt.title("EDFA Gain Spectrum")
+plt.grid()
+
+plt.figure()
+plt.plot(G_dB, NF_dB)
+plt.xlabel("Gain (dB)")
+plt.ylabel("Noise Figure (dB)")
+plt.title("Noise Figure vs Gain")
+plt.grid()
+
+plt.show()
+```
 ## Output
+
+<img width="563" height="455" alt="image" src="https://github.com/user-attachments/assets/e9f23480-f288-4ede-9125-46f8e5210d84" />
+
+<img width="562" height="455" alt="image" src="https://github.com/user-attachments/assets/72cf0877-4cd6-444d-bb3b-544723a57efe" />
+
+<img width="576" height="455" alt="image" src="https://github.com/user-attachments/assets/d66be0db-0e43-4545-ac26-2266266c7a0b" />
 
 ## Result
 
+EDFA provides ~20–24 dB gain with ~5 dB noise figure.
